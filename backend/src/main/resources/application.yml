@@ -1,0 +1,38 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: hybrid-test-generator
+  datasource:
+    url: ${SPRING_DATASOURCE_URL:jdbc:postgresql://localhost:5432/hybrid_test_gen}
+    username: ${SPRING_DATASOURCE_USERNAME:postgres}
+    password: ${SPRING_DATASOURCE_PASSWORD:root}
+    driver-class-name: org.postgresql.Driver
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: false
+    properties:
+      hibernate:
+        format_sql: false
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+  servlet:
+    multipart:
+      max-file-size: 50MB
+      max-request-size: 50MB
+
+app:
+  workspace:
+    dir: ${APP_WORKSPACE_DIR:d:/Automated-TestCase-Generator/workspaces}
+  llm:
+    provider: ${LLM_PROVIDER:RULE_BASED}
+    model: ${LLM_MODEL:gpt-4o}
+    api-key: ${LLM_API_KEY:}
+    endpoint: ${LLM_ENDPOINT:}
+    temperature: 0.2
+
+logging:
+  level:
+    com.hybridtestgen: INFO
+    org.hibernate.SQL: WARN
